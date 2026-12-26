@@ -1,0 +1,309 @@
+{% extends "base.html" %}
+
+{% block title %}Printify - Login{% endblock %}
+
+{% block content %}
+
+<div class="-login">
+
+    <!-- =====================================================
+         BACKGROUND
+         ===================================================== -->
+    <div class="login-background"></div>
+
+
+    <!-- =====================================================
+         LOGIN PAGE CONTENT
+         ===================================================== -->
+    <div class="login-page-content">
+
+        <!-- BRAND -->
+        <div class="login-brand-center">
+
+            <a href="{{ url_for('home') }}" class="login-brand">
+
+                <img
+                    src="{{ url_for('static', filename='images/printify-logo.png') }}"
+                    alt="Printify"
+                    class="printify-logo"
+                >
+
+            </a>
+
+            <p>Smart Printing • Stationery • More</p>
+
+        </div>
+
+
+        <!-- =================================================
+             LOGIN CARD
+             ================================================= -->
+        <div class="login-main-card">
+
+
+            <!-- LOGIN ICON -->
+            <div class="login-card-brand">
+                🖨️
+            </div>
+
+
+            <!-- WELCOME -->
+            <div class="login-welcome">
+
+                <h1>
+                    Welcome back 👋
+                </h1>
+
+                <p>
+                    Log in to continue your printing journey.
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 FLASH MESSAGES
+                 ================================================= -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    <div class="login-flashes">
+
+                        {% for category, message in messages %}
+
+                            <div class="flash flash-{{ category }}">
+                                {{ message }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+
+            <!-- =================================================
+                 LOGIN FORM
+                 ================================================= -->
+            <form
+                method="POST"
+                action="{{ url_for('login') }}"
+                class="-login-form"
+            >
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+
+                <!-- EMAIL / MOBILE -->
+                <div class="login-field">
+
+                    <label for="identifier">
+                        Email or Mobile Number
+                    </label>
+
+                    <div class="login-input-box">
+
+                        <span class="login-input-icon">
+                            ✉
+                        </span>
+
+                        <input
+                            type="text"
+                            id="identifier"
+                            name="identifier"
+                            placeholder="Enter your email or mobile number"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+                <div class="login-field">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="login-input-box">
+
+                        <span class="login-input-icon">
+                            🔒
+                        </span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="password-input"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword()"
+                            aria-label="Show password"
+                        >
+                            👁
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FORGOT PASSWORD -->
+                <div class="login-options">
+
+                    <a
+                        href="#"
+                        class="login-forgot"
+                        onclick="return false;"
+                    >
+                        Forgot password?
+                    </a>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+                <button
+                    type="submit"
+                    class="Printify-login-button"
+                >
+                    Log in to Printify
+                    <span>→</span>
+                </button>
+
+            </form>
+
+
+            <!-- =================================================
+                 OR
+                 ================================================= -->
+            <div class="login-divider">
+
+                <span>OR</span>
+
+            </div>
+
+
+            <!-- =================================================
+                 CREATE ACCOUNT
+                 ================================================= -->
+            <div class="login-create-account">
+
+                <a href="{{ url_for('register') }}">
+                    Create your Printify account
+                    <span>→</span>
+                </a>
+
+            </div>
+
+
+            <!-- =================================================
+                 SECURITY INFORMATION
+                 ================================================= -->
+            <div class="login-security">
+
+                <span>
+                    🔒 Secure Login
+                </span>
+
+                <span>
+                    ⚡ Fast Service
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <div class="login-footer">
+
+            © 2026 Printify
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     LOGO SIZE
+========================================================= -->
+
+<style>
+
+.login-brand .printify-logo {
+    display: block;
+    width: 210px;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 600px) {
+
+    .login-brand .printify-logo {
+        width: 180px;
+    }
+
+}
+
+</style>
+
+
+<!-- =========================================================
+     PASSWORD SHOW / HIDE
+     ========================================================= -->
+
+<script>
+
+function togglePassword() {
+
+    const password =
+        document.getElementById("password");
+
+    const button =
+        document.querySelector(".password-toggle");
+
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+        button.textContent = "🙈";
+
+        button.setAttribute(
+            "aria-label",
+            "Hide password"
+        );
+
+    } else {
+
+        password.type = "password";
+
+        button.textContent = "👁";
+
+        button.setAttribute(
+            "aria-label",
+            "Show password"
+        );
+
+    }
+
+}
+
+</script>
+
+{% endblock %}

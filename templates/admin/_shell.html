@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Admin - PrintCare{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin-body">
+
+<div class="admin-layout">
+    <aside class="admin-sidebar">
+        <div class="admin-brand">Print<span>Care</span> <small>Admin</small></div>
+        <nav>
+            <a href="{{ url_for('admin_dashboard') }}" class="{{ 'active' if request.endpoint == 'admin_dashboard' }}">📊 Dashboard</a>
+            <a href="{{ url_for('admin_orders') }}" class="{{ 'active' if request.endpoint and request.endpoint.startswith('admin_order') }}">📦 Orders</a>
+            <a href="{{ url_for('admin_customers') }}" class="{{ 'active' if request.endpoint == 'admin_customers' }}">👥 Customers</a>
+            <a href="{{ url_for('admin_printing_services') }}" class="{{ 'active' if request.endpoint and 'printing_service' in request.endpoint }}">🖨️ Printing Services</a>
+            <a href="{{ url_for('admin_stationery') }}" class="{{ 'active' if request.endpoint and 'stationery' in request.endpoint }}">📦 Stationery</a>
+            <a href="{{ url_for('admin_categories') }}" class="{{ 'active' if request.endpoint and 'categories' in request.endpoint }}">🗂️ Categories</a>
+            <a href="{{ url_for('admin_coupons') }}" class="{{ 'active' if request.endpoint and 'coupon' in request.endpoint }}">🏷️ Coupons</a>
+            <a href="{{ url_for('admin_complaints') }}" class="{{ 'active' if request.endpoint == 'admin_complaints' }}">🆘 Complaints</a>
+            <a href="{{ url_for('admin_reports') }}" class="{{ 'active' if request.endpoint == 'admin_reports' }}">📈 Reports</a>
+            <a href="{{ url_for('admin_settings') }}" class="{{ 'active' if request.endpoint == 'admin_settings' }}">⚙️ Settings</a>
+            <a href="#" onclick="document.getElementById('admin_logout-form').submit(); return false;">⎋ Logout</a>
+        </nav>
+    </aside>
+
+    <main class="admin-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</div>
+
+<form id="admin_logout-form" method="post" action="{{ url_for('admin_logout') }}" hidden><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"></form>
+</body>
+</html>

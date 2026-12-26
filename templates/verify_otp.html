@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}Printify - Create Account{% endblock %}
+
+{% block content %}
+
+<div class="Printify-register">
+
+    <!-- Background -->
+    <div class="register-background"></div>
+
+    <div class="register-page-content">
+
+        <!-- Brand -->
+        <div class="register-brand-center">
+
+            <a
+                href="{{ url_for('home') }}"
+                class="register-brand"
+            >
+
+                <img
+                    src="{{ url_for('static', filename='images/printify-logo.png') }}"
+                    alt="Printify"
+                    class="printify-register-logo"
+                >
+
+            </a>
+
+            <p>Smart Printing & Stationery</p>
+
+        </div>
+
+        <!-- Register Card -->
+        <div class="register-card">
+
+            <div class="register-icon">
+                👤
+            </div>
+
+            <div class="register-heading">
+
+                <h1>Verify your email</h1>
+<p>Enter the 6-digit code sent to {{ email }}.</p>
+</div>
+
+<!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    <div class="register-flashes">
+
+                        {% for category, message in messages %}
+
+                            <div class="flash flash-{{ category }}">
+                                {{ message }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('verify_otp') }}" class="Printify-register-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="register-field">
+<label for="otp">Verification Code</label>
+<div class="register-input-box">
+<span class="register-input-icon">🔑</span>
+<input type="text" id="otp" name="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+</div>
+</div>
+<button
+                    type="submit"
+                    class="Printify-register-button"
+                >Verify</button>
+</form>
+<form method="POST" action="{{ url_for('resend_otp') }}" class="Printify-register-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button
+                    type="submit"
+                    class="Printify-register-button"
+                >Resend code</button>
+</form>
+
+            <!-- Login Link -->
+            <div class="register-login-link">
+
+                <span>
+                    Already have an account?
+                </span>
+
+                <a href="{{ url_for('login') }}">
+                    Log in
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="register-footer">
+            © 2026 Printify
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     LOGO SIZE
+========================================================= -->
+
+<style>
+
+.register-brand .printify-register-logo {
+    display: block;
+    width: 210px;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 600px) {
+
+    .register-brand .printify-register-logo {
+        width: 180px;
+    }
+
+}
+
+</style>
+
+
+<script>
+
+function toggleRegisterPassword(inputId, button) {
+
+    const input =
+        document.getElementById(inputId);
+
+
+    if (input.type === "password") {
+
+        input.type = "text";
+
+        button.textContent = "🙈";
+
+        button.setAttribute(
+            "aria-label",
+            "Hide password"
+        );
+
+    } else {
+
+        input.type = "password";
+
+        button.textContent = "👁";
+
+        button.setAttribute(
+            "aria-label",
+            "Show password"
+        );
+
+    }
+
+}
+
+</script>
+
+{% endblock %}
