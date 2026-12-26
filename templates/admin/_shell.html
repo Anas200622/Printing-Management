@@ -6,6 +6,7 @@
 <title>{% block title %}Admin - PrintCare{% endblock %}</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
 </head>
 <body class="admin-body">
 
@@ -42,5 +43,6 @@
 </div>
 
 <form id="admin_logout-form" method="post" action="{{ url_for('admin_logout') }}" hidden><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"></form>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>

@@ -11,3 +11,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 4000 + i * 300);
     });
 });
+
+// Ask before anything is deleted.
+document.addEventListener("submit", (event) => {
+    if (event.target.querySelector(".btn-remove") && !confirm("Are you sure you want to remove this?")) {
+        event.preventDefault();
+    }
+});

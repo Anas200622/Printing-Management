@@ -2973,7 +2973,9 @@ def admin_delete_category(category_id):
 def admin_printing_services():
     if request.method == "POST":
         service_id = request.form.get("id", type=int)
-        service = PrintingService.query.get(service_id) if service_id else PrintingService()
+        service = PrintingService.query.get(service_id) if service_id else None
+        # Saving an existing slug updates that row instead of creating a duplicate.
+        service = service or PrintingService.query.filter_by(slug=request.form.get("slug", "").strip().lower().replace(" ", "-")).first() or PrintingService()
 
         service.name = request.form.get("name", "").strip()
         service.slug = request.form.get("slug", "").strip().lower().replace(" ", "-")
@@ -2988,8 +2990,7 @@ def admin_printing_services():
         service.flat_price = float(flat_price) if flat_price else None
         service.is_active = request.form.get("is_active") == "on"
 
-        if not service_id:
-            db.session.add(service)
+        db.session.add(service)
         db.session.commit()
         flash("Printing service saved.", "success")
         return redirect(url_for("admin_printing_services"))
@@ -3049,7 +3050,9 @@ def admin_delete_stationery(product_id):
 def admin_coupons():
     if request.method == "POST":
         coupon_id = request.form.get("id", type=int)
-        coupon = Coupon.query.get(coupon_id) if coupon_id else Coupon()
+        coupon = Coupon.query.get(coupon_id) if coupon_id else None
+        # Saving an existing code updates that row instead of creating a duplicate.
+        coupon = coupon or Coupon.query.filter_by(code=request.form.get("code", "").strip().upper()).first() or Coupon()
 
         coupon.code = request.form.get("code", "").strip().upper()
         coupon.discount_type = request.form.get("discount_type", "PERCENT")
@@ -3061,8 +3064,7 @@ def admin_coupons():
         expiry = request.form.get("expiry_date")
         coupon.expiry_date = datetime.fromisoformat(expiry) if expiry else None
 
-        if not coupon_id:
-            db.session.add(coupon)
+        db.session.add(coupon)
         db.session.commit()
         flash("Coupon saved.", "success")
         return redirect(url_for("admin_coupons"))
